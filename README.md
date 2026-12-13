@@ -7,10 +7,10 @@
 |---|---|
 | Nama | Dinda Maharani, Putri Victoria Vivena D.|
 | NIM | 2413000016, 24130000007|
-| Repository | [Isi URL repository GitHub] |
-| Branch | [Isi nama branch] |
-| Commit Baseline V1 | [Isi hash commit baseline] |
-| Commit Final V2 | [Isi hash commit final] |
+| Repository | https://github.com/dindaa-31/inspection-registry-mg10 |
+| Branch | feature/inspection-registry-v2 |
+| Commit Baseline V1 | d154efa |
+| Commit Final V2 | 7de305cb0d4ac0c98a46bc0c321afa049490ceac |
 
 *karena ini kelanjutan praktikum minggu 9 dan praktikum minggu 9 itu berkelompok, maka pada praktikum minggu 10 ini juga dilanjutkan pengerjaaan kelompok juga hingga praktikum minggu 11.*
 
