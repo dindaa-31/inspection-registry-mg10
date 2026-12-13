@@ -1,0 +1,35 @@
+No contracts to compile
+
+Running Solidity tests
+
+  contracts/InspectionRegistry.t.sol:InspectionRegistryTest
+    ✔ testSubmitThenApprove()
+    ✔ testRevokeWithReason()
+    ✔ testRevokeEmptyReasonReverts()
+    ✔ testNonRegulatorCannotApprove()
+    ✔ testDuplicateSubmissionReverts()
+    ✔ testApproveUnknownReverts()
+
+  contracts/InspectionRegistryV2.t.sol:InspectionRegistryV2Test
+    ✔ testVendorCannotGrantItselfRegulatorRole()
+    ✔ testVendorCannotApprove()
+    ✔ testUnregisteredVendorCannotSubmit()
+    ✔ testUnauthorizedCallLeavesNoContractLogs()
+    ✔ testSubmitStoresRecord()
+    ✔ testRevokedVendorCannotSubmitNewRecord()
+    ✔ testRevokedRecordCannotBeApprovedAgain()
+    ✔ testRevokeEmitsExactInspectionRevokedEvent()
+    ✔ testRevokeBeforeApprovalReverts()
+    ✔ testRejectedSecondRevokeKeepsStoredReason()
+    ✔ testHappyPathThroughRevoke()
+    ✔ testEmptyReasonLeavesApprovedRecordUnchanged()
+    ✔ testEmptyIdReverts()
+    ✔ testEmptyEvidenceReverts()
+    ✔ testDuplicateCannotOverwriteRecord()
+    ✔ testApproveUnknownRevertsWithExactError()
+    ✔ testApprovalEmitsExactAuditEvent()
+    ✔ testAdminCanReplaceRegulator()
+
+
+  24 passing
+

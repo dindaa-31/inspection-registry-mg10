@@ -1,0 +1,45 @@
+BUKTI MUTATION CHECK — PRAKTIKUM MINGGU 10
+Tanggal: 2026-11-18
+Repo: ~/blockchain-lab/inspection-registry (branch praktikum/minggu-10)
+Perintah: npx hardhat test solidity
+
+LANGKAH 1 — Versi aman (baseline): 24 passing (6 V1 + 18 V2).
+
+LANGKAH 2 — Kontrol dihapus sementara pada contracts/InspectionRegistryV2.sol:
+  Baris 67-68 fungsi approve diubah dari:
+    function approve(bytes32 id)
+        external onlyRole(REGULATOR_ROLE) atStatus(id, Status.SUBMITTED)
+  menjadi:
+    function approve(bytes32 id)
+        external atStatus(id, Status.SUBMITTED)
+  (modifier atStatus TIDAK dihapus)
+
+LANGKAH 3 — Hasil test saat kontrol hilang (output asli):
+  21 passing
+  3 failing
+
+  1) InspectionRegistryV2Test#testVendorCannotApprove()
+    Error: call should revert
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:57)
+      at InspectionRegistryV2Test.testVendorCannotApprove (contracts/InspectionRegistryV2.t.sol:110)
+
+  2) InspectionRegistryV2Test#testUnauthorizedCallLeavesNoContractLogs()
+    Error: call should revert
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:57)
+      at InspectionRegistryV2Test.testUnauthorizedCallLeavesNoContractLogs (contracts/InspectionRegistryV2.t.sol:265)
+
+  3) InspectionRegistryV2Test#testAdminCanReplaceRegulator()
+    Error: call should revert
+      at InspectionRegistryV2Test._expectError (contracts/InspectionRegistryV2.t.sol:57)
+      at InspectionRegistryV2Test.testAdminCanReplaceRegulator (contracts/InspectionRegistryV2.t.sol:232)
+
+  Interpretasi: tanpa onlyRole, vendor (dan regulator lama yang sudah dicabut)
+  berhasil menjalankan approve, sehingga test yang mengharapkan revert menjadi gagal.
+  Ini membuktikan test benar-benar mendeteksi kontrol akses yang hilang.
+
+LANGKAH 4 — Pemulihan: onlyRole(REGULATOR_ROLE) dikembalikan ke approve.
+
+LANGKAH 5 — Test ulang setelah pemulihan (output asli):
+  24 passing
+
+Kode akhir yang dikumpulkan adalah versi aman yang sudah dipulihkan.
